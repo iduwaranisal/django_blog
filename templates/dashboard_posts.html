@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Manage Posts | Dashboard{% endblock %}
+
+{% block content %}
+    <div style="display: flex; max-width: 1200px; margin: 20px auto; border-top: 1px solid #ccc; padding-top: 20px;">
+        {% include 'sidebar.html' %}
+        <main style="flex: 1; padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Manage Blog Posts</h2>
+                <a href="{% url 'add_post' %}" style="padding: 8px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">+ Add Post</a>
+            </div>
+
+            <table style="width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="background-color: #f4f4f4; border-bottom: 2px solid #ddd;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">No.</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Title</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Category</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Author</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Status</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in posts %}
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ forloop.counter }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ post.title }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ post.category }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ post.author }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">{{ post.status }}</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">
+                                <a href="#" style="color: blue; text-decoration: none; margin-right: 10px;">Edit</a>
+                                <a href="#" style="color: red; text-decoration: none;">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </main>
+    </div>
+{% endblock %}

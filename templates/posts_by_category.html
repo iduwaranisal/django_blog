@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.category_name }} Posts{% endblock %}
+
+{% block content %}
+    <h2 style="text-align: center;">Posts in "{{ category.category_name }}"</h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 40px;">
+        {% if posts %}
+            {% for post in posts %}
+                <div style="border: 1px solid #ccc; padding: 15px; width: 300px;">
+                    {% if post.blog_image %}
+                        <img src="{{ post.blog_image.url }}" alt="{{ post.title }}" style="width: 100%; height: auto;">
+                    {% endif %}
+                    <h3><a href="{% url 'single_post' post.slug %}" style="text-decoration: none; color: #333;">{{ post.title }}</a></h3>
+                    <p>{{ post.short_description|truncatewords:20 }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No posts found in this category yet.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Edit Post | Dashboard{% endblock %}
+
+{% block content %}
+    <div style="display: flex; max-width: 1200px; margin: 20px auto; border-top: 1px solid #ccc; padding-top: 20px;">
+        {% include 'sidebar.html' %}
+        <main style="flex: 1; padding: 20px;">
+            <h2>Edit Post: {{ post.title }}</h2>
+            <form method="POST" enctype="multipart/form-data" style="margin-top: 20px; max-width: 800px;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" style="padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Update Post</button>
+                <a href="{% url 'posts' %}" style="margin-left: 10px; color: red; text-decoration: none;">Cancel</a>
+            </form>
+        </main>
+    </div>
+{% endblock %}

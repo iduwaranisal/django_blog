@@ -1,0 +1,15 @@
+<aside style="width: 250px; background-color: #f4f4f4; padding: 20px; border-right: 1px solid #ddd; min-height: 500px;">
+    <h3 style="margin-bottom: 20px;">Menu</h3>
+    <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 10px; padding: 8px; border-radius: 4px; {% if request.path == '/dashboard/' %}background-color: #ccc; font-weight: bold;{% endif %}">
+            <a href="{% url 'dashboard' %}" style="text-decoration: none; color: #333; display: block;">Dashboard</a>
+        </li>
+
+        <li style="margin-bottom: 10px; padding: 8px; border-radius: 4px; {% if '/dashboard/categories/' in request.path %}background-color: #ccc; font-weight: bold;{% endif %}">
+            <a href="{% url 'categories' %}" style="text-decoration: none; color: #333; display: block;">Categories</a>
+        </li>
+        <li style="margin-bottom: 10px; padding: 8px; border-radius: 4px; {% if '/dashboard/posts/' in request.path %}background-color: #ccc; font-weight: bold;{% endif %}">
+            <a href="{% url 'posts' %}" style="text-decoration: none; color: #333; display: block;">Blog Posts</a>
+        </li>
+    </ul>
+</aside>

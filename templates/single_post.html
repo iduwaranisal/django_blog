@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ single_post.title }} | My Django Blog{% endblock %}
+
+{% block content %}
+    <article style="max-width: 800px; margin: 40px auto; padding: 20px; background-color: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+
+        <h1 style="text-align: center; color: #333;">{{ single_post.title }}</h1>
+
+        <p style="text-align: center; color: #777; font-size: 14px;">
+            By <strong>{{ single_post.author }}</strong> on {{ single_post.updated_at|date:"M d, Y" }} | 
+            Category: <a href="{% url 'posts_by_category' single_post.category.id %}" style="text-decoration: none; color: #333366;">{{ single_post.category }}</a>
+        </p>
+
+        {% if single_post.blog_image %}
+            <div style="text-align: center; margin-top: 20px;">
+                <img src="{{ single_post.blog_image.url }}" alt="{{ single_post.title }}" style="max-width: 100%; height: auto; border-radius: 8px;">
+            </div>
+        {% endif %}
+
+        <div style="margin-top: 30px; line-height: 1.8; color: #444;">
+            {{ single_post.blog_body }}
+        </div>
+
+    </article>
+{% endblock %}
