@@ -30,10 +30,6 @@ urlpatterns = [
     path('dashboard/posts/', DashboardsViews.posts, name='posts'),
     path('dashboard/posts/add/', DashboardsViews.add_post, name='add_post'),
     
-    # Dashboard Blog Posts URLs
-    path('dashboard/posts/', DashboardsViews.posts, name='posts'),
-    path('dashboard/posts/add/', DashboardsViews.add_post, name='add_post'),
-    
     # Add these two new lines for Edit and Delete
     path('dashboard/posts/edit/<int:pk>/', DashboardsViews.edit_post, name='edit_post'),
     path('dashboard/posts/delete/<int:pk>/', DashboardsViews.delete_post, name='delete_post'),

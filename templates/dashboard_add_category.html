@@ -1,48 +1,27 @@
 {% extends 'base.html' %}
-
 {% block title %}Add Category | TechHub{% endblock %}
-
 {% block content %}
-    <div class="flex flex-col md:flex-row max-w-7xl mx-auto gap-8 mb-10">
-
-        <aside class="w-full md:w-64 flex-shrink-0">
-            {% include 'sidebar.html' %}
-        </aside>
-
-        <main class="flex-1 bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10 transition-all">
-            
-            <div class="mb-8 border-b border-gray-100 pb-6">
-                <h2 class="text-2xl font-black text-gray-900 tracking-tight">Add New Category</h2>
-                <p class="text-sm text-gray-500 mt-1">Create a new category to organize your blog posts.</p>
+<div class="flex flex-col md:flex-row gap-8 mb-10">
+    <div class="w-full md:w-64 flex-shrink-0">{% include 'sidebar.html' %}</div>
+    <main class="flex-1 bg-slate-900/60 border border-white/8 rounded-2xl p-6 md:p-10">
+        <div class="mb-8 border-b border-white/8 pb-6">
+            <h2 class="text-2xl font-black text-white tracking-tight">Add New Category</h2>
+            <p class="text-sm text-slate-500 mt-1">Create a new category to organize your blog posts.</p>
+        </div>
+        <form method="POST" class="max-w-xl space-y-6">
+            {% csrf_token %}
+            <div class="form-field-wrapper">
+                {{ form.as_p }}
             </div>
-
-            <form method="POST" class="max-w-xl space-y-6">
-                {% csrf_token %}
-                
-                <div class="space-y-5 
-                    [&>p]:flex [&>p]:flex-col 
-                    [&>p>label]:text-sm [&>p>label]:font-bold [&>p>label]:text-gray-700 [&>p>label]:mb-1.5 
-                    [&>p>input]:w-full [&>p>input]:px-4 [&>p>input]:py-3 [&>p>input]:bg-gray-50 [&>p>input]:border [&>p>input]:border-gray-200 [&>p>input]:rounded-xl [&>p>input]:focus:outline-none [&>p>input]:focus:ring-4 [&>p>input]:focus:ring-indigo-500/10 [&>p>input]:focus:border-indigo-500 [&>p>input]:focus:bg-white [&>p>input]:transition-all [&>p>input]:duration-300 [&>p>input]:text-sm
-                    [&>ul.errorlist]:text-xs [&>ul.errorlist]:text-red-500 [&>ul.errorlist]:mt-1.5 [&>ul.errorlist]:font-medium [&>ul.errorlist]:bg-red-50 [&>ul.errorlist]:p-2 [&>ul.errorlist]:rounded-md
-                    [&>p>span.helptext]:text-xs [&>p>span.helptext]:text-gray-400 [&>p>span.helptext]:mt-1.5">
-                    
-                    {{ form.as_p }}
-                    
-                </div>
-
-                <div class="flex items-center gap-4 pt-4 border-t border-gray-50">
-                    
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-indigo-600/20 hover:shadow-indigo-600/40 hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                        Save Category
-                    </button>
-                    
-                    <a href="{% url 'categories' %}" class="text-gray-500 hover:text-red-600 font-bold py-3 px-4 rounded-xl hover:bg-red-50 transition-colors duration-300">
-                        Cancel
-                    </a>
-                    
-                </div>
-            </form>
-            
-        </main>
-    </div>
+            <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                <button type="submit" class="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5 transition-all duration-300">
+                    Save Category
+                </button>
+                <a href="{% url 'categories' %}" class="text-slate-500 hover:text-red-400 font-bold py-3 px-4 rounded-xl hover:bg-red-500/10 transition-all duration-300">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+</div>
 {% endblock %}

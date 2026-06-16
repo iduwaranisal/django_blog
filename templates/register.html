@@ -4,45 +4,49 @@
 
 {% block content %}
     <div class="flex items-center justify-center min-h-[75vh]">
-        
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden transform transition-all my-10">
-            <div class="px-8 pt-10 pb-8">
-                
-                <div class="text-center mb-8">
-                    <h2 class="text-3xl font-black text-gray-900 tracking-tight">
-                        Create Account <span class="text-indigo-600">.</span>
-                    </h2>
-                    <p class="text-gray-500 mt-2 text-sm font-medium">Join us today! Please fill in your details.</p>
-                </div>
+        <div class="w-full max-w-md my-10">
 
-                <form action="{% url 'register' %}" method="POST" class="space-y-6">
-                    {% csrf_token %}
-                    
-                    <div class="space-y-5 
-                        [&>p]:flex [&>p]:flex-col 
-                        [&>p>label]:text-sm [&>p>label]:font-bold [&>p>label]:text-gray-700 [&>p>label]:mb-1.5 
-                        [&>p>input]:w-full [&>p>input]:px-4 [&>p>input]:py-3 [&>p>input]:bg-gray-50 [&>p>input]:border [&>p>input]:border-gray-200 [&>p>input]:rounded-xl [&>p>input]:focus:outline-none [&>p>input]:focus:ring-4 [&>p>input]:focus:ring-indigo-500/10 [&>p>input]:focus:border-indigo-500 [&>p>input]:focus:bg-white [&>p>input]:transition-all [&>p>input]:duration-300 [&>p>input]:text-sm
-                        [&>ul.errorlist]:text-xs [&>ul.errorlist]:text-red-500 [&>ul.errorlist]:mt-1.5 [&>ul.errorlist]:font-medium [&>ul.errorlist]:bg-red-50 [&>ul.errorlist]:p-2 [&>ul.errorlist]:rounded-md
-                        [&>p>span.helptext]:text-xs [&>p>span.helptext]:text-gray-400 [&>p>span.helptext]:mt-1.5 [&>p>span.helptext]:leading-relaxed">
-                        
-                        {{ form.as_p }}
-                        
+            <!-- Card -->
+            <div class="bg-slate-900/60 backdrop-blur-sm border border-white/8 rounded-3xl shadow-2xl shadow-black/30 overflow-hidden">
+                
+                <!-- Top accent bar -->
+                <div class="h-1 bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-500"></div>
+
+                <div class="px-8 pt-10 pb-8">
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/30">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                        </div>
+                        <h2 class="text-2xl font-black text-white tracking-tight">
+                            Create Account
+                        </h2>
+                        <p class="text-slate-500 mt-2 text-sm font-medium">Join us today! Fill in your details to get started.</p>
                     </div>
 
-                    <button type="submit" class="w-full bg-gray-900 hover:bg-indigo-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-gray-900/20 hover:shadow-indigo-600/40 hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mt-6">
-                        Sign up
-                    </button>
-                </form>
+                    <!-- Form -->
+                    <form action="{% url 'register' %}" method="POST" class="space-y-6">
+                        {% csrf_token %}
+                        
+                        <div class="form-field-wrapper">
+                            {{ form.as_p }}
+                        </div>
 
-                <div class="mt-8 pt-6 border-t border-gray-100 text-center">
-                    <p class="text-sm text-gray-500 font-medium">
-                        Already have an account? 
-                        <a href="{% url 'login' %}" class="font-bold text-indigo-600 hover:text-indigo-800 transition-colors ml-1">
-                            Log in here
-                        </a>
-                    </p>
+                        <button type="submit" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:-translate-y-0.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-violet-500 mt-4">
+                            Create account
+                        </button>
+                    </form>
+
+                    <!-- Footer -->
+                    <div class="mt-8 pt-6 border-t border-white/8 text-center">
+                        <p class="text-sm text-slate-500 font-medium">
+                            Already have an account?
+                            <a href="{% url 'login' %}" class="font-bold text-indigo-400 hover:text-indigo-300 transition-colors ml-1">
+                                Sign in
+                            </a>
+                        </p>
+                    </div>
                 </div>
-                
             </div>
         </div>
     </div>
