@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from . import views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -33,6 +33,8 @@ urlpatterns = [
     # Add these two new lines for Edit and Delete
     path('dashboard/posts/edit/<int:pk>/', DashboardsViews.edit_post, name='edit_post'),
     path('dashboard/posts/delete/<int:pk>/', DashboardsViews.delete_post, name='delete_post'),
+    
+    path('accounts/', include('allauth.urls')),
     
 
 ]
